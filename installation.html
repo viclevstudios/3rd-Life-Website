@@ -33,9 +33,10 @@
     <div class="guide reading">
       <h1>Installation</h1>
       <p class="lead">Die Serveradresse und den passenden Port findest du in deiner privaten Einladung. Für den Beitritt brauchst du keine zusätzliche Mod.</p>
-      <div class="editions" role="group" aria-label="Minecraft-Edition">
-        <a href="#java" aria-controls="java"><i data-icon="monitor"></i>Java Edition</a>
-        <a href="#bedrock" aria-controls="bedrock"><i data-icon="pad"></i>Bedrock Edition</a>
+      <p class="edition-prompt" id="edition-prompt">Wähle deine Minecraft-Edition</p>
+      <div class="editions" role="group" aria-labelledby="edition-prompt">
+        <a href="#java" id="tab-java" aria-controls="java"><i data-icon="monitor"></i>Java Edition<i data-icon="check"></i></a>
+        <a href="#bedrock" id="tab-bedrock" aria-controls="bedrock"><i data-icon="pad"></i>Bedrock Edition<i data-icon="check"></i></a>
       </div>
       <section id="java">
         <h2>Java auf dem Computer</h2>

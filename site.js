@@ -6,6 +6,8 @@ const icons = {
   "right": "<path d=\"m9 18 6-6-6-6\"/>",
   "arrow": "<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>",
   "down": '<path d="m6 9 6 6 6-6"/>',
+  "list": '<path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/>',
+  "check": '<path d="M20 6 9 17l-5-5"/>',
   "heart": '<path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/>',
   "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/>',
   "devices": '<path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8M10 19v-3.96 3.15M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/>',
@@ -22,14 +24,21 @@ document.querySelectorAll('[data-icon]').forEach(icon => {
 });
 
 function setupGuide() {
-  const links = document.querySelectorAll('.editions a');
+  // Without JavaScript the links jump to the two visible guides.
+  const chooser = document.querySelector('.editions');
+  const links = [...chooser.querySelectorAll('a')];
+  chooser.setAttribute('role', 'tablist');
   function selectEdition(hash) {
     for (const link of links) {
       const current = link.hash === hash;
       document.querySelector(link.hash).hidden = !current;
-      if (current) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+      link.setAttribute('aria-selected', String(current));
+      link.tabIndex = current ? 0 : -1;
     }
+  }
+  function activate(link) {
+    history.replaceState(null, '', link.hash);
+    selectEdition(link.hash);
   }
   function followHash() {
     if (location.hash === '#sprachchat') {
@@ -38,12 +47,31 @@ function setupGuide() {
       selectEdition(location.hash === '#bedrock' ? '#bedrock' : '#java');
     }
   }
-  for (const link of links) {
+  for (const [index, link] of links.entries()) {
+    const panel = document.querySelector(link.hash);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', link.id);
+    panel.tabIndex = 0;
+    link.setAttribute('role', 'tab');
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
-      history.replaceState(null, '', link.hash);
-      selectEdition(link.hash);
+      activate(link);
+    });
+    link.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      let next;
+      switch (event.key) {
+        case 'ArrowRight': next = links[(index + 1) % links.length]; break;
+        case 'ArrowLeft': next = links.at(index - 1); break;
+        case 'Home': next = links[0]; break;
+        case 'End': next = links.at(-1); break;
+        case ' ': next = link; break;
+        default: return;
+      }
+      event.preventDefault();
+      activate(next);
+      next.focus();
     });
   }
   selectEdition('#java');
@@ -122,6 +150,7 @@ new ResizeObserver(() => {
 
 function setupTopics(nav) {
   const button = nav.querySelector('button');
+  const list = nav.querySelector('#topic-list');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map(link => document.querySelector(link.hash));
   let current = -1;
@@ -133,6 +162,11 @@ function setupTopics(nav) {
   button.addEventListener('click', () => {
     const open = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!open));
+    if (!open && getComputedStyle(list).position === 'absolute') {
+      // On short screens, bring the last topic into view without moving the trigger offscreen.
+      const overflow = list.getBoundingClientRect().bottom + 8 - innerHeight;
+      if (overflow > 0) window.scrollBy(0, overflow);
+    }
   });
   document.addEventListener('click', event => {
     if (!button.contains(event.target)) close();

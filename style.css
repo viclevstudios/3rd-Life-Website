@@ -13,7 +13,7 @@
   --accent: #9b460e;
   --group: #f5f5f7;
   --line: #dedee2;
-  --selected: #fff;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--page));
   --green: #18733c;
   --yellow: #835e06;
   --red: #bd2b2e;
@@ -29,7 +29,6 @@
     --accent: #ffb36b;
     --group: #202023;
     --line: #37373b;
-    --selected: #424247;
     --green: #79dc8c;
     --yellow: #ffdb68;
     --red: #ff8585;
@@ -190,10 +189,33 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
 .guide p + p { margin-top: 16px }
 .more { display: flex; align-items: center; width: fit-content; min-height: 44px; gap: 8px; font-weight: 620; margin-top: 24px; text-decoration: none }
 .more:hover { text-decoration: underline }
-.editions { display: flex; gap: 4px; padding: 4px; background: var(--group); border-radius: 14px; margin-top: 28px }
-.editions a { flex: 1; display: flex; justify-content: center; align-items: center; gap: 9px; padding: 8px; color: var(--secondary); min-height: 44px; font-weight: 600; font-size: 1rem; text-decoration: none; border-radius: 11px; text-align: center; line-height: 1.3 }
-.editions a:hover,.editions [aria-current] { color: var(--text) }
-.editions [aria-current] { background: var(--selected); box-shadow: 0 1px 5px #0002; font-weight: 700 }
+.guide .edition-prompt { margin: 28px 0 10px; font-weight: 650; color: var(--text) }
+.editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.25rem, 100%), 1fr)); gap: 12px }
+.editions a,.topics button,.topics a { -webkit-tap-highlight-color: transparent }
+.editions a {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 12px 36px;
+  border: 1.5px solid var(--accent);
+  border-radius: 13px;
+  color: var(--accent);
+  font-size: 1.025rem;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.editions [data-icon="check"] { display: none; position: absolute; right: 14px }
+.editions a[aria-selected="true"] { background: var(--accent); color: var(--page) }
+.editions [aria-selected="true"] [data-icon="check"] { display: block }
+.editions a:not([aria-selected="true"]):is(:hover,:focus-visible) { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent) }
+.editions a:active { transform: scale(.98) }
+[role="tabpanel"]:focus-visible { outline-offset: 6px; border-radius: 6px }
 .guide ol { margin: 20px 0 24px; padding: 0; list-style: none; counter-reset: step }
 .guide li { counter-increment: step; position: relative; padding-left: 46px; margin-top: 20px }
 .guide li::before {
@@ -228,18 +250,26 @@ summary:hover { color: var(--accent) }
 .rulebook {
   max-width: 1040px;
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
+  grid-template-columns: 16.5rem minmax(0, 1fr);
   column-gap: clamp(32px, 5vw, 76px);
   row-gap: 34px;
   align-items: start;
 }
 .rule-title { grid-column: 1 / -1 }
 .topics { position: sticky; top: calc(var(--nav-height) + 18px); font-size: 1rem; background: var(--page) }
-.topics button,.topics a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 10px 14px; border-radius: 10px; line-height: 1.35 }
+.topics h2,.topics button,.topics a { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 14px; line-height: 1.35 }
+.topics h2 { font-size: 1.1rem; letter-spacing: -.015em; padding: 0 0 12px; min-height: 0 }
+.topics h2 i { color: var(--accent) }
 .topics button { display: none }
-.topics a { text-decoration: none; color: var(--secondary); font-weight: 500 }
-.topics a:hover { color: var(--text); background: var(--group) }
-.topics [aria-current] { color: var(--accent); font-weight: 650; background: var(--group) }
+#topic-list { border: 1px solid var(--line); border-radius: 14px; background: var(--page) }
+.topics a { justify-content: space-between; text-decoration: none; color: var(--text); font-weight: 520 }
+.topics a:first-child { border-radius: 13px 13px 0 0 }
+.topics a:last-child { border-radius: 0 0 13px 13px }
+.topics a + a { border-top: 1px solid var(--line) }
+.topics a i { color: var(--accent); width: 1.05em; height: 1.05em }
+.topics a:is(:hover,:focus-visible) { text-decoration: underline; background: var(--group) }
+.topics a[aria-current] { color: var(--accent); font-weight: 680; background: var(--accent-soft) }
+.topics a:focus-visible { outline-offset: -3px }
 .chapters section { scroll-margin-top: calc(var(--nav-height) + var(--topics-height) + 22px) }
 .chapters section:focus-visible { outline-offset: 8px }
 .chapters section + section { border-top: 1px solid var(--line); margin-top: 32px; padding-top: 32px }
@@ -260,10 +290,22 @@ summary:hover { color: var(--accent) }
   .rulebook { display: block; max-width: 730px }
   .topics { position: static; margin-block: 20px 26px }
   .topics:has(button:not([hidden])) { position: sticky; top: var(--nav-height); z-index: 2; padding-block: 8px }
-  .topics button { display: flex; justify-content: space-between; width: 100%; font-weight: 620; text-align: left; background: var(--group) }
-  .topics button[aria-expanded=true] i { transform: rotate(180deg) }
+  .topics:has(button:not([hidden])) h2 { display: none }
+  .topics button {
+    display: flex;
+    width: 100%;
+    font-weight: 650;
+    text-align: left;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background: var(--accent-soft);
+  }
+  .topics button:is(:hover,[aria-expanded=true]) { color: var(--page); background: var(--accent) }
+  .topics [data-icon="down"] { margin-left: auto }
+  .topics button[aria-expanded=true] [data-icon="down"] { transform: rotate(180deg) }
   .topics button[aria-expanded=false]:not([hidden]) + div { display: none }
-  .topics button:not([hidden]) + div { position: absolute; top: 100%; width: 100%; max-height: calc(100dvh - var(--nav-height) - var(--topics-height) - 16px); overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--page); box-shadow: 0 14px 36px #0002 }
+  .topics button:not([hidden]) + div { position: absolute; top: 100%; width: 100%; max-height: calc(100dvh - var(--nav-height) - var(--topics-height) - 16px); overflow: auto; box-shadow: 0 14px 36px #0002 }
 }
 @media (max-width: 50rem) {
   .overview { margin: 22px auto; grid-template-columns: 1fr; gap: 16px }
@@ -280,6 +322,7 @@ summary:hover { color: var(--accent) }
   .lives dd { margin: 6px 0 0 42px }
 }
 @media (max-width: 40rem) {
+  .guide h1,.rule-title h1 { font-size: clamp(1.5rem, 15vw, 2.15rem) }
   .banner { height: 94px }
   .logo { width: 144px; gap: 10px }
   .panorama { height: clamp(145px, 40vw, 210px) }
@@ -290,10 +333,16 @@ summary:hover { color: var(--accent) }
   .lead { font-size: 1.065rem }
   .guide h2 { margin-top: 28px }
   .lives { padding-inline: 14px }
-  .editions a { font-size: .94rem }
+  .editions a { font-size: .965rem; padding-inline: 30px }
+  .editions [data-icon="check"] { right: 9px }
+}
+@media (max-width: 34rem) {
+  .editions { gap: 10px }
+  .editions a { flex-direction: column; gap: 6px; padding: 12px 6px }
+  .editions i { font-size: 1.16rem }
+  .editions [data-icon="check"] { top: 10px; font-size: .95rem }
 }
 @media (max-width: 24rem) {
-  .editions i { display: none }
   .main-nav a { letter-spacing: -.025em }
   .lives dd { margin-left: 0 }
 }
