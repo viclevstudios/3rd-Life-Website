@@ -198,8 +198,8 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
   justify-content: center;
   align-items: center;
   gap: 10px;
-  min-height: 54px;
-  padding: 12px 36px;
+  min-height: 46px;
+  padding: 8px 36px;
   border: 1.5px solid var(--accent);
   border-radius: 13px;
   color: var(--accent);
@@ -211,6 +211,7 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
   cursor: pointer;
 }
 .editions [data-icon="check"] { display: none; position: absolute; right: 14px }
+.editions i:empty { display: none }
 .editions a[aria-selected="true"] { background: var(--accent); color: var(--page) }
 .editions [aria-selected="true"] [data-icon="check"] { display: block }
 .editions a:not([aria-selected="true"]):is(:hover,:focus-visible) { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent) }
@@ -258,7 +259,7 @@ summary:hover { color: var(--accent) }
 .rule-title { grid-column: 1 / -1 }
 .topics { position: sticky; top: calc(var(--nav-height) + 18px); font-size: 1rem; background: var(--page) }
 .topics h2,.topics button,.topics a { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 14px; line-height: 1.35 }
-.topics h2 { font-size: 1.1rem; letter-spacing: -.015em; padding: 0 0 12px; min-height: 0 }
+.topics h2 { justify-content: space-between; text-align: left; font-size: 1.1rem; letter-spacing: -.015em; padding: 0 12px 12px 0; min-height: 0 }
 .topics h2 i { color: var(--accent) }
 .topics button { display: none }
 #topic-list { border: 1px solid var(--line); border-radius: 14px; background: var(--page) }
@@ -338,11 +339,12 @@ summary:hover { color: var(--accent) }
 }
 @media (max-width: 34rem) {
   .editions { gap: 10px }
-  .editions a { flex-direction: column; gap: 6px; padding: 12px 6px }
-  .editions i { font-size: 1.16rem }
-  .editions [data-icon="check"] { top: 10px; font-size: .95rem }
+  .editions a { min-height: 44px; gap: 5px; padding: 8px 4px; font-size: clamp(.875rem, 3.9vw, .965rem) }
+  .editions i:not([data-icon="check"]) { display: none }
+  .editions [data-icon="check"] { position: static; font-size: .85em }
 }
 @media (max-width: 24rem) {
+  .editions a { letter-spacing: -.02em; gap: 4px }
   .main-nav a { letter-spacing: -.025em }
   .lives dd { margin-left: 0 }
 }
