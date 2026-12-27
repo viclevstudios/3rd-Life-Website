@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <title>Regeln | 3rd Life</title>
+  <meta name="description" content="Wer darf wen angreifen? Hier findest du die Regeln zu Lebensfarben, Schonfrist, Teams, Runden und Ausrüstung.">
+  <link rel="icon" href="assets/herzen.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header>
+    <div class="banner">
+      <img class="scene" src="assets/abend.webp" alt="" fetchpriority="high">
+      <a class="logo" href="index.html" aria-label="3rd Life Startseite">
+        <img class="hearts" src="assets/herzen.png" width="991" height="288" alt="">
+        <img class="title" src="assets/3rd-life.png" width="1350" height="248" alt="3rd Life">
+      </a>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="Hauptmenü">
+    <a href="index.html">Startseite</a>
+    <a href="regeln.html" aria-current="page">Regeln</a>
+    <a href="installation.html">Installation</a>
+    <a href="voicechat.html">Voicechat</a>
+    <a href="tipps.html">Tipps</a>
+  </nav>
+  <main id="inhalt">
+    <div class="rulebook wrap">
+      <div class="rule-title">
+        <h1>Spielregeln</h1>
+        <p class="lead">Du startest mit drei Leben. Wer als Letzter noch lebt, gewinnt die Staffel.</p>
+      </div>
+      <nav class="topics" aria-label="Regelthemen">
+        <button hidden type="button" aria-expanded="false" aria-controls="topic-list"><span>Regelthemen</span><i data-icon="down"></i></button>
+        <div id="topic-list">
+          <a href="#kampf">Lebensfarben &amp; Kampf</a>
+          <a href="#tod">Tod &amp; Schonfrist</a>
+          <a href="#teams">Teams &amp; Basen</a>
+          <a href="#runden">Runden &amp; Wildcards</a>
+          <a href="#welt">Spielwelt</a>
+          <a href="#ausruestung">Ausrüstung &amp; Effekte</a>
+          <a href="#fairplay">Fairplay</a>
+        </div>
+      </nav>
+      <div class="chapters">
+        <section id="kampf" tabindex="-1">
+          <h2>Lebensfarben &amp; Kampf</h2>
+          <p>Deine Namensfarbe zeigt, wie viele Leben du noch hast. Sie bestimmt, wen du von dir aus angreifen darfst.</p>
+          <dl class="lives">
+            <div class="green">
+              <dt><span class="heart" aria-hidden="true"></span>Grün · 3 Leben</dt>
+              <dd>Du darfst keinen Kampf beginnen.</dd>
+            </div>
+            <div class="yellow">
+              <dt><span class="heart" aria-hidden="true"></span>Gelb · 2 Leben</dt>
+              <dd>Du darfst nur grüne Spieler zuerst angreifen.</dd>
+            </div>
+            <div class="red">
+              <dt><span class="heart" aria-hidden="true"></span>Rot · 1 Leben</dt>
+              <dd>Du darfst alle angreifen. Nimm dir möglichst zuerst Grün oder Gelb vor.</dd>
+            </div>
+          </dl>
+          <ul>
+            <li><strong>Verteidigung</strong> Egal welche Farbe du hast, du darfst dich und dein Team bei einem Angriff verteidigen.</li>
+            <li><strong>Duelle</strong> Wenn ihr beide vorher zustimmt, dürft ihr unabhängig von euren Farben gegeneinander kämpfen.</li>
+            <li><strong>Letztes Leben</strong> Als roter Spieler hast du dauerhaft Resistenz I.</li>
+          </ul>
+        </section>
+        <section id="tod" tabindex="-1">
+          <h2>Tod &amp; Schonfrist</h2>
+          <p>Jeder Tod kostet dich ein Leben. Deine restlichen Leben nimmst du in die nächste Runde mit.</p>
+          <ul>
+            <li><strong>Erster und zweiter Tod</strong> Du behältst dein Inventar und deine Erfahrung.</li>
+            <li><strong>Fünf Minuten Schonfrist</strong> Nach dem Respawn darf dich fünf Minuten lang niemand angreifen. Greifst du selbst zuerst an, endet die Schonfrist sofort. Du kannst weiterhin Schaden nehmen.</li>
+            <li><strong>Dritter Tod</strong> Deine Gegenstände und Erfahrung fallen wie üblich zu Boden. Du scheidest aus und kannst im Zuschauermodus weiter zusehen.</li>
+          </ul>
+        </section>
+        <section id="teams" tabindex="-1">
+          <h2>Teams &amp; Basen</h2>
+          <p>Du kannst allein spielen oder dich mit anderen zusammenschließen, auch mit roten Spielern. Haltet die Teams klein. Am Ende gewinnt nur eine Person.</p>
+          <ul>
+            <li><strong>Bündnisse</strong> Ihr organisiert Teams und Allianzen selbst. Du darfst jederzeit wechseln, austreten oder dein Team verraten.</li>
+            <li><strong>Fallen</strong> Deine eigene Basis darfst du mit Fallen sichern. Für Fallen und Zerstörung in fremden Basen gelten die <a href="#kampf">Angriffsregeln deiner Farbe</a>.</li>
+            <li><strong>Streiche</strong> Klauen und kleine Streiche sind bei jeder Farbe erlaubt.</li>
+          </ul>
+        </section>
+        <section id="runden" tabindex="-1">
+          <h2>Runden &amp; Wildcards</h2>
+          <p>Wir verabreden Start und Dauer vor jeder Runde und spielen nur während der gemeinsamen Spielzeit. Die Projektleitung kann die Runde verlängern oder verkürzen.</p>
+          <ul>
+            <li><strong>Wildcards</strong> Die Projektleitung kann in jeder Runde eine Sonderregel starten. Was sich ändert, findet ihr im Spiel heraus. Achte auf private Hinweise zu deiner Rolle und möglichen Ausnahmen von den Kampfregeln.</li>
+            <li><strong>Lootdrops</strong> Für die Runden 1 bis 6 ist je ein Lootdrop am Spawn vorgesehen, normalerweise zur Halbzeit. Für Runde 7 ist aktuell keiner geplant.</li>
+          </ul>
+        </section>
+        <section id="welt" tabindex="-1">
+          <h2>Spielwelt</h2>
+          <ul>
+            <li><strong>Weltgrenze</strong> Ihr startet auf einer Fläche von <a href="index.html#map">800 × 800 Blöcken</a>. Die Grenze kann später schrumpfen.</li>
+            <li><strong>Nether und Koordinaten</strong> Der Nether ist anfangs offen. Um Camping zu verhindern, kann die Projektleitung ihn sperren und die Koordinaten lebender Spieler im Chat anzeigen lassen.</li>
+            <li><strong>Endportal</strong> Die Projektleitung setzt das Portal von Hand.</li>
+            <li><strong>Tiere</strong> Auf dem Server gibt es keine Gürteltiere.</li>
+          </ul>
+        </section>
+        <section id="ausruestung" tabindex="-1">
+          <h2>Ausrüstung &amp; Effekte</h2>
+          <ul>
+            <li><strong>Verbotene Gegenstände</strong> Elytren, Totems der Unsterblichkeit und normale Streitkolben sind verboten. Die einzige Ausnahme ist der Spezial-Streitkolben, den das Spiel dir für die Dauer der Wind-Charge-Kraft gibt.</li>
+            <li><strong>Verbotene Effekte</strong> Stärke und Schwäche sind in allen Varianten verboten. Das gilt auch für Wurftränke, Verweiltränke und getränkte Pfeile.</li>
+            <li><strong>Erlaubte Ausrüstung</strong> Du kannst alle Helme, Bücherregale und Zaubertische verwenden. Für TNT gibt es ein <a href="tipps.html#tnt">zusätzliches Rezept</a>.</li>
+          </ul>
+        </section>
+        <section id="fairplay" tabindex="-1">
+          <h2>Fairplay</h2>
+          <ul>
+            <li><strong>Combat Logging</strong> Verlasse das Spiel nicht, um einem Kampf zu entkommen.</li>
+            <li><strong>Mods</strong> Unfaire Mods wie Freecam, X-Ray und Xaero’s World Map sind verboten.</li>
+            <li><strong>Voicechat</strong> Nutze den <a href="voicechat.html">Voicechat</a>, damit dich andere in deiner Nähe hören können.</li>
+            <li><strong>Regelverstöße</strong> Die Projektleitung prüft strittige Situationen persönlich. Bei einem bestätigten Regelverstoß verlierst du ein Leben.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

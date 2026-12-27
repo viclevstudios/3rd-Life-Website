@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <title>Installation | 3rd Life</title>
+  <meta name="description" content="So trittst du mit Minecraft Java oder Bedrock bei.">
+  <link rel="icon" href="assets/herzen.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header>
+    <div class="banner">
+      <img class="scene" src="assets/abend.webp" alt="" fetchpriority="high">
+      <a class="logo" href="index.html" aria-label="3rd Life Startseite">
+        <img class="hearts" src="assets/herzen.png" width="991" height="288" alt="">
+        <img class="title" src="assets/3rd-life.png" width="1350" height="248" alt="3rd Life">
+      </a>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="Hauptmenü">
+    <a href="index.html">Startseite</a>
+    <a href="regeln.html">Regeln</a>
+    <a href="installation.html" aria-current="page">Installation</a>
+    <a href="voicechat.html">Voicechat</a>
+    <a href="tipps.html">Tipps</a>
+  </nav>
+  <main id="inhalt">
+    <div class="guide reading">
+      <h1>Installation</h1>
+      <p class="lead">Die Serveradresse und den passenden Port findest du in deiner privaten Einladung. Für den Beitritt brauchst du keine zusätzliche Mod.</p>
+      <div class="editions" role="group" aria-label="Minecraft-Edition">
+        <a href="#java" aria-controls="java"><i data-icon="monitor"></i>Java Edition</a>
+        <a href="#bedrock" aria-controls="bedrock"><i data-icon="pad"></i>Bedrock Edition</a>
+      </div>
+      <section id="java">
+        <h2>Java auf dem Computer</h2>
+        <ol>
+          <li><strong>Namen freischalten lassen</strong>Schick der Projektleitung deinen exakten Minecraft-Java-Namen für die Whitelist.</li>
+          <li><strong>Minecraft 26.3 starten</strong>Wähle im Launcher die Java Edition. Falls die Version fehlt, wähle unter „Installationen“ eine neue Installation mit Version 26.3 und starte sie.</li>
+          <li><strong>Server hinzufügen</strong>Öffne „Mehrspieler“ und dann „Server hinzufügen“. Trag als Namen „3rd Life“ ein. Kopiere die Java-Adresse aus der Einladung. Steht der Port separat, hänge ihn mit einem Doppelpunkt an die Adresse an.</li>
+          <li><strong>Beitreten</strong>Speichere den Eintrag, tritt dem Server bei und bestätige das Ressourcenpaket. Damit siehst und hörst du die besonderen Inhalte der Runde.</li>
+        </ol>
+      </section>
+      <section id="bedrock">
+        <h2>Bedrock auf Windows, Handy oder Konsole</h2>
+        <ol>
+          <li><strong>Gamertag freischalten lassen</strong>Schick der Projektleitung deinen Xbox-Gamertag genau so, wie er auf deinem Microsoft-Konto steht.</li>
+          <li><strong>Minecraft öffnen</strong>Melde dich in der Bedrock Edition mit dem freigeschalteten Konto an und wähle „Spielen“.</li>
+          <li><strong>Server hinzufügen</strong>Wähle unter „Server“ die Option „Server hinzufügen“. Gib „3rd Life“ als Namen ein. Trag die Adresse und den Bedrock-Port aus der Einladung in die beiden getrennten Felder ein.</li>
+          <li><strong>Verbinden und Paket annehmen</strong>Wähle den Server aus und bestätige „Herunterladen und beitreten“. Die Spielinhalte werden direkt in Minecraft geladen.</li>
+        </ol>
+        <details>
+          <summary>Auf der Konsole fehlt „Server hinzufügen“</summary>
+          <p>Öffne in Minecraft „Spielen“ und dann „Sozial“. Suche über die plattformübergreifende Freundessuche nach <strong>BCMain</strong> oder <strong>BCMain1</strong> und füge das Konto hinzu.</p>
+          <p>Warte etwa eine Minute und tritt dem Spiel des Kontos bei. Trage im Servermenü die Adresse und den Bedrock-Port aus der Einladung ein. Nimm das Ressourcenpaket beim Wechsel zu 3rd Life an.</p>
+          <p><a href="https://github.com/Pugmatt/BedrockConnect#add-friend-method" target="_blank" rel="noopener noreferrer">BedrockConnect</a> ist ein externer Dienst und erhält die eingegebene Serveradresse. Gib dort keine Passwörter oder Anmeldecodes ein. Die Verbindung hängt vom Dienst und deinen Multiplayer-Einstellungen ab.</p>
+        </details>
+      </section>
+      <a class="more" id="sprachchat" href="voicechat.html">Voicechat einrichten <i data-icon="arrow"></i></a>
+    </div>
+  </main>
+</body>
+</html>

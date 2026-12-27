@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
+  <title>Voicechat | 3rd Life</title>
+  <meta name="description" content="So richtest du Simple Voice Chat für Minecraft Java ein. Für Bedrock und Java ohne Mod kannst du den Browser nutzen.">
+  <link rel="icon" href="assets/herzen.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt</a>
+  <header>
+    <div class="banner">
+      <img class="scene" src="assets/abend.webp" alt="" fetchpriority="high">
+      <a class="logo" href="index.html" aria-label="3rd Life Startseite">
+        <img class="hearts" src="assets/herzen.png" width="991" height="288" alt="">
+        <img class="title" src="assets/3rd-life.png" width="1350" height="248" alt="3rd Life">
+      </a>
+    </div>
+  </header>
+  <nav class="main-nav" aria-label="Hauptmenü">
+    <a href="index.html">Startseite</a>
+    <a href="regeln.html">Regeln</a>
+    <a href="installation.html">Installation</a>
+    <a href="voicechat.html" aria-current="page">Voicechat</a>
+    <a href="tipps.html">Tipps</a>
+  </nav>
+  <main id="inhalt">
+    <div class="guide reading">
+      <h1>Voicechat</h1>
+      <p class="lead">Auf Java nutzen wir standardmäßig die Mod „Simple Voice Chat“. Je näher du anderen Spielern kommst, desto lauter hörst du sie.</p>
+      <h2>Java mit Simple Voice Chat</h2>
+      <ol>
+        <li><strong>Mod installieren</strong>Richte <a href="https://fabricmc.net/use/installer/" target="_blank" rel="noopener noreferrer">Fabric Loader</a> für Minecraft 26.3 ein. Lade <a href="https://modrinth.com/mod/simple-voice-chat/versions?l=fabric&amp;g=26.3" target="_blank" rel="noopener noreferrer">Simple Voice Chat für Fabric</a> in der passenden Version herunter und lege die JAR-Datei in den Ordner <code>mods</code> deines Spielprofils.</li>
+        <li><strong>Voicechat einrichten</strong>Starte das Fabric-Profil, tritt dem Server bei und drücke <kbd>V</kbd>. Wähle im <a href="https://modrepo.de/minecraft/voicechat/wiki/client_setup" target="_blank" rel="noopener noreferrer">Einrichtungsmenü</a> dein Mikrofon, die Tonausgabe und entweder Push-to-Talk oder Sprachaktivierung.</li>
+      </ol>
+      <p>Wenn du die Mod nutzt, lass den Browser-Voicechat geschlossen, damit dich niemand doppelt hört.</p>
+      <h2 id="browser">Bedrock und Java ohne Mod</h2>
+      <p>Du kannst den Voicechat auch im Browser nutzen. Auf einer Konsole kannst du dafür zum Beispiel dein Handy nehmen.</p>
+      <ol>
+        <li><strong>Code holen</strong>Tritt dem Server bei und gib <code>/voice pair</code> in den Minecraft-Chat ein. Behalte den vorübergehenden Code für dich.</li>
+        <li><strong>Gerät koppeln</strong>Öffne <a href="https://voice.byterider.xyz/" target="_blank" rel="noopener noreferrer">voice.byterider.xyz</a>, gib den Code ein und erlaube den Mikrofonzugriff. Lass den Tab beim Spielen geöffnet.</li>
+      </ol>
+      <p>Die Sprachübertragung im Browser läuft über den externen Dienst Byterider. Hält dein Handy den Browser beim Wechsel zu Minecraft an, öffne den Voicechat auf einem zweiten Gerät.</p>
+      <h2>Ton testen</h2>
+      <p>Stell dich neben einen Mitspieler. Sprecht kurz miteinander und geht dabei ein paar Schritte auseinander. Wenn ihr euch leiser hört, funktioniert der Voicechat.</p>
+      <a class="more" href="installation.html">Zum Serverbeitritt <i data-icon="arrow"></i></a>
+    </div>
+  </main>
+</body>
+</html>
