@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#111113" media="(prefers-color-scheme: dark)">
   <title>Startseite | 3rd Life</title>
-  <meta name="description" content="Das Minecraft-Projekt 3rd Life mit Trailer, interaktiver Weltkarte, PvP-Regeln und Anleitung für Java und Bedrock.">
+  <meta name="description" content="Entdecke 3rd Life im Trailer und auf der interaktiven Map. Hier findest du Infos zu den Runden, Wildcards und Tipps für deinen Start.">
   <link rel="icon" type="image/png" sizes="288x288" href="assets/favicon-herz.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="site.js"></script>
@@ -41,11 +41,11 @@
       </div>
       <div>
         <h2><i data-icon="clock"></i>Gemeinsame Runden</h2>
-        <p>Wir verabreden die Spielzeiten. Wildcards ändern die Regeln.</p>
+        <p>Vor jeder Runde vereinbaren wir, wann und wie lange wir spielen.</p>
       </div>
       <div>
-        <h2><i data-icon="devices"></i>Java &amp; Bedrock</h2>
-        <p>Lass dich auf die Whitelist setzen. Die Adresse steht in deiner Einladung.</p>
+        <h2><i data-icon="wildcard"></i>Wildcards</h2>
+        <p>Welche Sonderregel eine Wildcard auslöst, erfährst du erst im Spiel.</p>
       </div>
     </section>
     <div class="media wrap">
@@ -54,9 +54,10 @@
         <video width="1600" height="900" controls playsinline preload="none" poster="assets/flug.webp" src="assets/trailer.mp4" aria-label="3rd Life Trailer mit eingeblendeten Spielregeln"></video>
         <p hidden>Dein Browser kann den Trailer nicht abspielen. <a href="assets/trailer.mp4" download>Video herunterladen</a></p>
       </section>
-      <section id="map" aria-labelledby="map-title">
-        <div class="media-title mapbar">
+      <section id="map" class="home-section" aria-labelledby="map-title">
+        <div class="mapbar">
           <h2 id="map-title">Map</h2>
+          <p>Die helle Linie zeigt die Weltgrenze. Zu Beginn habt ihr 800 × 800 Blöcke Platz.</p>
           <div class="zoom" hidden>
             <button aria-label="Verkleinern" data-zoom="-1" disabled><i data-icon="minus"></i></button>
             <button aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen" data-zoom="0">100 %</button>
@@ -65,10 +66,26 @@
           <a href="assets/map.png" download="3rd-Life-Map.png" aria-label="Karte herunterladen" title="Karte herunterladen"><i data-icon="download"></i></a>
         </div>
         <div class="viewport" tabindex="0" aria-label="Karte mit Pfeiltasten oder durch Ziehen verschieben">
-          <img src="assets/map.png" width="928" height="960" alt="Die helle Linie zeigt die Weltgrenze. Ein Fluss umschließt die zentrale Wiese, im Osten liegt ein Kirschhain." draggable="false">
+          <img src="assets/map.png" width="928" height="960" alt="Ein Fluss umschließt die zentrale Wiese, im Osten liegt ein Kirschhain." draggable="false">
         </div>
-        <p class="caption">Das Startgebiet ist 800 × 800 Blöcke groß.</p>
       </section>
+      <nav class="home-section" aria-labelledby="start-title">
+        <h2 id="start-title">Vor der ersten Runde</h2>
+        <div class="guide-links">
+          <a href="installation.html">
+            <span><strong>Installation</strong>So trittst du dem Server mit Java oder Bedrock bei.</span>
+            <i data-icon="right"></i>
+          </a>
+          <a href="voicechat.html">
+            <span><strong>Voicechat</strong>Richte den Sprachchat ein und teste dein Mikrofon.</span>
+            <i data-icon="right"></i>
+          </a>
+          <a href="tipps.html">
+            <span><strong>Tipps</strong>Finde einen Treffpunkt für dein Team und sichere deine Basis.</span>
+            <i data-icon="right"></i>
+          </a>
+        </div>
+      </nav>
     </div>
   </main>
 </body>
