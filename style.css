@@ -165,6 +165,7 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
   padding-top: clamp(24px, 3.5vw, 44px);
   border-top: 1px solid var(--line);
 }
+#trailer { max-width: clamp(720px, 140dvh, 960px); margin-inline: auto }
 .media-title { display: flex; align-items: center; flex-wrap: wrap; min-height: 44px; margin-bottom: 10px }
 .media-title span,.recipe figcaption { color: var(--secondary); font-size: .93rem }
 .media-title span { margin-left: 12px; font-variant-numeric: tabular-nums }
@@ -259,8 +260,8 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
 .editions a:active { transform: scale(.98) }
 [role="tabpanel"]:focus-visible { outline-offset: 6px; border-radius: 6px }
 .guide ol { margin: 20px 0 24px; padding: 0; list-style: none; counter-reset: step }
-.guide li { counter-increment: step; position: relative; padding-left: 46px; margin-top: 20px }
-.guide li::before {
+.guide ol > li { counter-increment: step; position: relative; padding-left: 46px; margin-top: 20px }
+.guide ol > li::before {
   content: counter(step);
   position: absolute;
   left: 0;
@@ -275,7 +276,9 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
   font-size: .95rem;
   font-weight: 650;
 }
-.guide li strong { display: block; margin-bottom: 2px }
+.guide ol > li > strong { display: block; margin-bottom: 2px }
+.guide ul { padding-inline-start: 1.25em }
+.guide ul li + li { margin-top: 12px }
 code,kbd { display: inline-block; max-width: 100%; padding: .12em .35em; background: var(--group); color: var(--text); font-size: .92em; border-radius: 5px }
 .recipe { margin: 20px 0 0 }
 .recipe img { display: block; width: min(100%, 440px); height: auto; image-rendering: pixelated; border-radius: 10px }
