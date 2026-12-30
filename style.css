@@ -76,11 +76,14 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
   height: 118px;
   background: #27211b;
 }
-.panorama { height: clamp(206px, 17.5vw, 300px) }
+.panorama { height: clamp(206px, 17.5vw, 300px); overflow: hidden }
 .scene { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40% }
 .scene[src$="abend.webp"] { object-position: 50% 18% }
 .logo { display: grid; justify-items: center; gap: 12px; width: 164px }
 .panorama .logo { width: clamp(287px, 25vw, 420px); gap: clamp(16px, 1.75vw, 26px) }
+/* Keep the three spawn pillars visible beside the logo. */
+.scene[src$="spawn.webp"] { width: 120%; object-position: 50% 28% }
+.scene[src$="spawn.webp"] + .logo { justify-self: start; margin-left: 13%; width: min(24vw, 420px) }
 .logo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 2px #100d0b) drop-shadow(3px 4px 0 #140e0cba) }
 .logo .hearts { width: 51%; image-rendering: pixelated }
 .gallery { position: absolute; inset: 0; pointer-events: none }
@@ -381,6 +384,8 @@ summary:hover { color: var(--accent) }
   .logo { width: 144px; gap: 10px }
   .panorama { height: clamp(145px, 40vw, 210px) }
   .panorama .logo { width: min(57vw, 292px); gap: 14px }
+  .scene[src$="spawn.webp"] { width: 126%; object-position: 50% 39% }
+  .scene[src$="spawn.webp"] + .logo { margin-left: max(16%, 55px); width: 28vw; gap: 2vw }
   .main-nav { justify-content: space-evenly; gap: 0 }
   .main-nav a { font-size: clamp(.8rem, 3.55vw, .96rem); min-height: max(44px, 1.7em + 26px); padding-inline: 2px }
   .main-nav [aria-current]::after { inset-inline: 2px }

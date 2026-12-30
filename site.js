@@ -82,7 +82,7 @@ function setupGuide() {
 function setupGallery() {
   const gallery = document.querySelector('.gallery');
   const scene = document.querySelector('.scene');
-  const scenes = ['abend', 'wald', 'grenze', 'dorf', 'flug'];
+  const scenes = ['spawn', 'abend', 'wald', 'grenze', 'dorf', 'flug'];
   let current = 0;
   gallery.hidden = false;
   for (const button of gallery.querySelectorAll('button')) {
