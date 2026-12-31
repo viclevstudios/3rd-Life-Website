@@ -81,15 +81,38 @@ function setupGuide() {
 
 function setupGallery() {
   const gallery = document.querySelector('.gallery');
-  const scene = document.querySelector('.scene');
+  let scene = document.querySelector('.scene');
   const scenes = ['spawn', 'abend', 'wald', 'grenze', 'dorf', 'flug'];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let pending;
+
+  async function changeScene(step) {
+    current = (current + step + scenes.length) % scenes.length;
+    const next = scene.cloneNode(false);
+    next.src = 'assets/' + scenes[current] + '.webp';
+    pending = next;
+    // Keep the current panorama visible until the most recent request is ready.
+    try {
+      await next.decode();
+    } catch {
+      return;
+    }
+    if (pending !== next) return;
+    const previous = scene;
+    previous.after(next);
+    scene = next;
+    if (!reducedMotion.matches) {
+      await next.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: 320, easing: 'ease-out'
+      }).finished;
+    }
+    previous.remove();
+  }
+
   gallery.hidden = false;
   for (const button of gallery.querySelectorAll('button')) {
-    button.addEventListener('click', () => {
-      current = (current + Number(button.dataset.step) + scenes.length) % scenes.length;
-      scene.src = 'assets/' + scenes[current] + '.webp';
-    });
+    button.addEventListener('click', () => changeScene(Number(button.dataset.step)));
   }
 }
 
