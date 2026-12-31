@@ -207,7 +207,7 @@ main { padding-bottom: max(44px, env(safe-area-inset-bottom)) }
 .mapbar button:enabled:hover,.mapbar a:hover { background: var(--accent-soft); color: var(--accent) }
 .zoom { display: flex; align-items: center }
 .zoom [data-zoom="0"] { font-variant-numeric: tabular-nums; font-weight: 550; font-size: .925rem; min-width: 56px }
-.viewport { overflow: auto; aspect-ratio: 928/960; scrollbar-width: none }
+.viewport { overflow: auto; aspect-ratio: 1; scrollbar-width: none }
 .viewport.zoomed { cursor: grab }
 .viewport.zoomed:active { cursor: grabbing }
 .viewport img { display: block; width: 100%; height: auto; user-select: none }
